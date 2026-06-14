@@ -1,0 +1,97 @@
+<main class="page">
+  @if (loading) {
+    <p class="state-message">Carregando seus dados...</p>
+  } @else if (error) {
+    <p class="error-message">{{ error }}</p>
+  } @else if (user) {
+    <section class="profile-hero">
+      <div class="avatar" aria-hidden="true">
+        {{ user.name.firstname.charAt(0) }}{{ user.name.lastname.charAt(0) }}
+      </div>
+
+      <div>
+        <p class="eyebrow">Minha conta</p>
+        <h1>{{ fullName }}</h1>
+        <p class="muted">
+          Dados cadastrados retornados pela Fake Store API para o usuario
+          <strong>{{ user.username }}</strong>.
+        </p>
+      </div>
+
+      <button type="button" class="secondary-button" (click)="logout()">Sair da conta</button>
+    </section>
+
+    <section class="profile-grid" aria-label="Dados do usuario">
+      <article class="profile-card">
+        <h2>Identificacao</h2>
+        <dl>
+          <div>
+            <dt>ID</dt>
+            <dd>{{ user.id }}</dd>
+          </div>
+          <div>
+            <dt>Nome</dt>
+            <dd>{{ fullName }}</dd>
+          </div>
+          <div>
+            <dt>Usuario</dt>
+            <dd>{{ user.username }}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>{{ user.email }}</dd>
+          </div>
+          <div>
+            <dt>Telefone</dt>
+            <dd>{{ user.phone }}</dd>
+          </div>
+          <div>
+            <dt>Senha da API fake</dt>
+            <dd>{{ user.password }}</dd>
+          </div>
+          <div>
+            <dt>Versao</dt>
+            <dd>{{ user.__v }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="profile-card">
+        <h2>Endereco</h2>
+        <dl>
+          <div>
+            <dt>Cidade</dt>
+            <dd>{{ user.address.city }}</dd>
+          </div>
+          <div>
+            <dt>Rua</dt>
+            <dd>{{ user.address.street }}</dd>
+          </div>
+          <div>
+            <dt>Numero</dt>
+            <dd>{{ user.address.number }}</dd>
+          </div>
+          <div>
+            <dt>CEP</dt>
+            <dd>{{ user.address.zipcode }}</dd>
+          </div>
+          <div>
+            <dt>Latitude</dt>
+            <dd>{{ user.address.geolocation.lat }}</dd>
+          </div>
+          <div>
+            <dt>Longitude</dt>
+            <dd>{{ user.address.geolocation.long }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="profile-card session-card">
+        <h2>Sessao autenticada</h2>
+        <p class="muted">Token recebido no endpoint de login:</p>
+        <code>{{ auth.token }}</code>
+        <a class="primary-button" routerLink="/">Voltar para a loja</a>
+      </article>
+    </section>
+  }
+</main>

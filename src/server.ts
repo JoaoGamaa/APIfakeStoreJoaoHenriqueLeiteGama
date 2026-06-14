@@ -11,18 +11,28 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+const apiUrl = 'https://fakestoreapi.com';
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
+app.use('/api', express.json(), async (req, res, next) => {
+  try {
+    const caminho = req.originalUrl.replace('/api', '');
+    const temBody = req.method !== 'GET' && req.method !== 'HEAD';
+
+    const resposta = await fetch(`${apiUrl}${caminho}`, {
+      method: req.method,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: temBody ? JSON.stringify(req.body) : undefined,
+    });
+
+    const dados = await resposta.text();
+
+    res.status(resposta.status).type('json').send(dados);
+  } catch (error) {
+    next(error);
+  }
+});
 
 /**
  * Serve static files from /browser

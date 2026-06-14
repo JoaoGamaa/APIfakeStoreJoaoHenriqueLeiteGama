@@ -1,0 +1,102 @@
+<main class="page">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Nova colecao Fake Store</p>
+      <h1 class="page-title">Produtos da API em uma vitrine moderna.</h1>
+      <p class="hero-text">
+        Explore roupas, acessorios, eletronicos e joias usando dados reais da Fake Store API.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-button" href="#produtos">Ver produtos</a>
+        <a class="secondary-button" routerLink="/login">Entrar na loja</a>
+      </div>
+    </div>
+
+    <aside class="hero-panel" aria-label="Resumo da loja">
+      <span class="panel-label">Catalogo</span>
+      <strong>{{ products.length || '...' }}</strong>
+      <p>produtos carregados diretamente da API</p>
+
+      @if (featuredProduct) {
+        <div class="mini-product">
+          <img [src]="featuredProduct.image" [alt]="featuredProduct.title" />
+          <div>
+            <small>Destaque</small>
+            <b>{{ featuredProduct.title }}</b>
+            <span>{{ featuredProduct.price | currency: 'USD' }}</span>
+          </div>
+        </div>
+      }
+    </aside>
+  </section>
+
+  <section class="stats" aria-label="Indicadores da loja">
+    <div>
+      <strong>{{ categories.length }}</strong>
+      <span>categorias</span>
+    </div>
+    <div>
+      <strong>{{ averagePrice | currency: 'USD' }}</strong>
+      <span>preco medio</span>
+    </div>
+    <div>
+      <strong>{{ filteredProducts.length }}</strong>
+      <span>itens encontrados</span>
+    </div>
+  </section>
+
+  <section id="produtos" class="catalog-header">
+    <div>
+      <p class="eyebrow">Vitrine</p>
+      <h2>Produtos disponiveis</h2>
+    </div>
+
+    <div class="filters" aria-label="Filtros de produtos">
+      <label>
+        Buscar
+        <input type="search" [(ngModel)]="searchTerm" placeholder="Nome, categoria ou descricao" />
+      </label>
+
+      <label>
+        Categoria
+        <select [(ngModel)]="selectedCategory">
+          <option>Todas</option>
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </section>
+
+  @if (loading) {
+    <p class="state-message">Carregando produtos...</p>
+  } @else if (error) {
+    <p class="error-message">{{ error }}</p>
+  } @else if (!filteredProducts.length) {
+    <p class="state-message">Nenhum produto encontrado com os filtros atuais.</p>
+  } @else {
+    <section class="product-grid" aria-label="Lista de produtos">
+      @for (product of filteredProducts; track trackByProductId($index, product)) {
+        <a class="product-card" [routerLink]="['/produto', product.id]">
+          <span class="category">{{ product.category }}</span>
+
+          <div class="image-box">
+            <img [src]="product.image" [alt]="product.title" />
+          </div>
+
+          <div class="card-body">
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.description }}</p>
+          </div>
+
+          <div class="card-footer">
+            <strong>{{ product.price | currency: 'USD' }}</strong>
+            <span>{{ product.rating.rate | number: '1.1-1' }} / 5</span>
+          </div>
+        </a>
+      }
+    </section>
+  }
+</main>

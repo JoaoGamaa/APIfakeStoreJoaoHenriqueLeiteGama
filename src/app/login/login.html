@@ -1,0 +1,50 @@
+<main class="login-page">
+  <section class="login-card">
+    <div class="login-copy">
+      <p class="eyebrow">Area do cliente</p>
+      <h1>Entre na sua conta</h1>
+      <p>
+        A autenticacao usa o endpoint <strong>/auth/login</strong> da Fake Store API e libera
+        a pagina com os dados cadastrados do usuario.
+      </p>
+
+      <button type="button" class="demo-button" (click)="fillDemoUser()">
+        Usar login de exemplo
+      </button>
+    </div>
+
+    <form class="login-form" (ngSubmit)="submit()">
+      <label>
+        Usuario
+        <input
+          type="text"
+          name="username"
+          autocomplete="username"
+          [(ngModel)]="username"
+          placeholder="mor_2314"
+        />
+      </label>
+
+      <label>
+        Senha
+        <input
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          [(ngModel)]="password"
+          placeholder="83r5^_"
+        />
+      </label>
+
+      @if (error) {
+        <p class="error-message">{{ error }}</p>
+      }
+
+      <button class="primary-button" type="submit" [disabled]="loading">
+        {{ loading ? 'Entrando...' : 'Entrar' }}
+      </button>
+
+      <a routerLink="/" class="back-home">Continuar olhando produtos</a>
+    </form>
+  </section>
+</main>

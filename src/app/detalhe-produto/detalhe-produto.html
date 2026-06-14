@@ -1,0 +1,74 @@
+<main class="page">
+  <a class="back-link" routerLink="/">Voltar para produtos</a>
+
+  @if (loading) {
+    <p class="state-message">Carregando detalhes do produto...</p>
+  } @else if (error) {
+    <p class="error-message">{{ error }}</p>
+  } @else if (product) {
+    <section class="product-detail">
+      <div class="product-gallery">
+        <span>{{ product.category }}</span>
+        <img [src]="product.image" [alt]="product.title" />
+      </div>
+
+      <article class="product-info">
+        <p class="eyebrow">Produto #{{ product.id }}</p>
+        <h1>{{ product.title }}</h1>
+        <p class="description">{{ product.description }}</p>
+
+        <div class="buy-row">
+          <strong>{{ product.price | currency: 'USD' }}</strong>
+          <button type="button" class="primary-button">Adicionar ao carrinho</button>
+        </div>
+
+        <div class="rating-box" aria-label="Avaliacao do produto">
+          <b>{{ product.rating.rate | number: '1.1-1' }} / 5</b>
+          <span>{{ product.rating.count }} avaliacoes registradas na API</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="api-data">
+      <div>
+        <p class="eyebrow">Informacoes completas</p>
+        <h2>Dados fornecidos pela Fake Store API</h2>
+      </div>
+
+      <dl>
+        <div>
+          <dt>ID</dt>
+          <dd>{{ product.id }}</dd>
+        </div>
+        <div>
+          <dt>Titulo</dt>
+          <dd>{{ product.title }}</dd>
+        </div>
+        <div>
+          <dt>Preco</dt>
+          <dd>{{ product.price | currency: 'USD' }}</dd>
+        </div>
+        <div>
+          <dt>Categoria</dt>
+          <dd>{{ product.category }}</dd>
+        </div>
+        <div>
+          <dt>Descricao</dt>
+          <dd>{{ product.description }}</dd>
+        </div>
+        <div>
+          <dt>Imagem</dt>
+          <dd><a [href]="product.image" target="_blank" rel="noopener">Abrir imagem original</a></dd>
+        </div>
+        <div>
+          <dt>Nota</dt>
+          <dd>{{ product.rating.rate | number: '1.1-1' }}</dd>
+        </div>
+        <div>
+          <dt>Quantidade de avaliacoes</dt>
+          <dd>{{ product.rating.count }}</dd>
+        </div>
+      </dl>
+    </section>
+  }
+</main>

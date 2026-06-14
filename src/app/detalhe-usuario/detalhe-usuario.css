@@ -1,0 +1,124 @@
+.profile-hero {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+  display: grid;
+  gap: 22px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  margin-bottom: 24px;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.avatar {
+  align-items: center;
+  background: #111827;
+  border-radius: 8px;
+  color: #ffffff;
+  display: flex;
+  font-size: 1.7rem;
+  font-weight: 900;
+  height: 82px;
+  justify-content: center;
+  text-transform: uppercase;
+  width: 82px;
+}
+
+.profile-hero h1 {
+  color: #111827;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  margin: 0 0 10px;
+  text-transform: capitalize;
+}
+
+.profile-hero p {
+  line-height: 1.6;
+  margin: 0;
+}
+
+.profile-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.profile-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 8px;
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.profile-card h2 {
+  color: #111827;
+  font-size: 1.35rem;
+  margin: 0 0 18px;
+}
+
+dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+dl div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 13px 14px;
+}
+
+dt {
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+dd {
+  color: #172033;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.session-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  grid-column: 1 / -1;
+}
+
+.session-card p {
+  margin: 0;
+}
+
+code {
+  background: #101827;
+  border-radius: 8px;
+  color: #ccfbf1;
+  display: block;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  padding: 16px;
+}
+
+.session-card .primary-button {
+  align-self: flex-start;
+}
+
+@media (max-width: 780px) {
+  .profile-hero,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-hero {
+    align-items: start;
+  }
+
+  .profile-hero .secondary-button {
+    justify-self: start;
+  }
+}
